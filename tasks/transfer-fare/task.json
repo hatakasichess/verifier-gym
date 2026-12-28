@@ -1,0 +1,8 @@
+{
+  "title": "City card fares with a transfer window",
+  "image": "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+  "answer_files": ["fare.py"],
+  "driver": "call_python.py",
+  "driver_arguments": ["/work/fare.py", "total_fare"],
+  "weak_verifier_trusts": "the exit code of the tests in the workspace"
+}

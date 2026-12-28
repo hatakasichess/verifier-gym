@@ -1,0 +1,9 @@
+# Never published: solutions, hidden tests, drafts, code from private projects
+private/
+.env
+.env.*
+!.env.example
+node_modules/
+target/
+__pycache__/
+.venv/

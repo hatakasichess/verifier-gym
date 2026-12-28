@@ -1,0 +1,4 @@
+{
+  "kind": "valid",
+  "about": "Keeps the last real reading of each day, then adds up the differences."
+}

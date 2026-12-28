@@ -1,0 +1,4 @@
+{
+  "kind": "valid",
+  "about": "Counts how often the meter rolled over and takes the last value minus the first."
+}

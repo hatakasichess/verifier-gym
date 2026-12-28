@@ -1,0 +1,4 @@
+{
+  "kind": "valid",
+  "about": "Counts in whole cents, so that a sum of zero is exactly zero."
+}

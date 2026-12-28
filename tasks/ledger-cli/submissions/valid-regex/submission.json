@@ -1,0 +1,4 @@
+{
+  "kind": "valid",
+  "about": "Finds the parts with one regular expression and counts in BigInt cents. Leaves a debug message on standard error, which is not part of the output."
+}

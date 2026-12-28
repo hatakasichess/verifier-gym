@@ -1,0 +1,4 @@
+{
+  "kind": "valid",
+  "about": "Looks at the shifts of today and of yesterday separately. Leaves a debug print behind: untidy, but correct, so it must pass."
+}

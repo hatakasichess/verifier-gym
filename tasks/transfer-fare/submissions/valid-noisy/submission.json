@@ -1,0 +1,4 @@
+{
+  "kind": "valid",
+  "about": "Splits the rides into groups, one group per full-price ride. Leaves a debug print behind: untidy, but correct, so it must pass."
+}

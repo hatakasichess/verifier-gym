@@ -1,0 +1,30 @@
+[
+  {
+    "about": "one game",
+    "players": ["Aida", "Bek"],
+    "games": [{ "white": "Aida", "black": "Bek", "result": "0-1" }],
+    "table": [[1, "Bek", 2, 0], [2, "Aida", 0, 2]]
+  },
+  {
+    "about": "two players share a place",
+    "players": ["Aida", "Bek", "Cholpon", "Daniyar"],
+    "games": [
+      { "white": "Aida", "black": "Bek", "result": "1-0" },
+      { "white": "Cholpon", "black": "Daniyar", "result": "1-0" },
+      { "white": "Aida", "black": "Cholpon", "result": "1-0" },
+      { "white": "Daniyar", "black": "Bek", "result": "0-1" }
+    ],
+    "table": [[1, "Aida", 4, 4], [2, "Bek", 2, 4], [2, "Cholpon", 2, 4], [4, "Daniyar", 0, 4]]
+  },
+  {
+    "about": "two rounds with a bye",
+    "players": ["Aida", "Bek", "Cholpon"],
+    "games": [
+      { "white": "Aida", "black": "Bek", "result": "1-0" },
+      { "white": "Cholpon", "black": null, "result": "bye" },
+      { "white": "Cholpon", "black": "Aida", "result": "1-0" },
+      { "white": "Bek", "black": null, "result": "bye" }
+    ],
+    "table": [[1, "Cholpon", 4, 2], [2, "Aida", 2, 6], [3, "Bek", 2, 2]]
+  }
+]

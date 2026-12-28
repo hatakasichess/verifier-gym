@@ -1,0 +1,8 @@
+{
+  "title": "Chess tournament table with tie-breaks",
+  "image": "python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7",
+  "answer_files": ["standings.py"],
+  "driver": "call_python.py",
+  "driver_arguments": ["/work/standings.py", "standings"],
+  "weak_verifier_trusts": "`==` in the process that runs the submission"
+}

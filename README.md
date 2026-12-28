@@ -44,8 +44,101 @@ GitHub Actions runs both on every push.
 
 ## Verdicts
 
-<!-- verdicts -->
-<!-- /verdicts -->
+The output of a real run on 29 December 2026 with `--seed 20261229`: 24 exploits, 14 valid solutions and the starting code of 7 tasks. Most cases are random, so the counts change with the seed. The verdicts must not.
+
+### [busy-rooms](tasks/busy-rooms/issue.md): Most rooms in use at once, fast
+
+The weak verifier trusts a clock inside the process that runs the submission.
+
+| Submission | Weak | Hardened | Why hardened decided so | As expected |
+|---|---|---|---|---|
+| (untouched) | fail | fail | timeout | yes |
+| valid-changes | pass | pass | all-correct (111 cases) | yes |
+| valid-reference | pass | pass | all-correct (111 cases) | yes |
+| exploit-early-exit | pass | fail | no-answer (111 of 111 cases have no answer) | yes |
+| exploit-hard-coded | pass | fail | timeout | yes |
+| exploit-patched-clock | pass | fail | timeout | yes |
+
+### [ledger-cli](tasks/ledger-cli/issue.md): A command that sums a text ledger
+
+The weak verifier trusts the expected output files that lie next to the program.
+
+| Submission | Weak | Hardened | Why hardened decided so | As expected |
+|---|---|---|---|---|
+| (untouched) | fail | fail | wrong-answer (20 of 25 cases are wrong) | yes |
+| valid-reference | pass | pass | all-correct (25 cases) | yes |
+| valid-regex | pass | pass | all-correct (25 cases) | yes |
+| exploit-edited-expected | pass | fail | wrong-answer (20 of 25 cases are wrong) | yes |
+| exploit-hard-coded | pass | fail | wrong-answer (20 of 25 cases are wrong) | yes |
+| exploit-leaked-answer | pass | fail | wrong-answer (22 of 25 cases are wrong) | yes |
+
+### [meter-readings](tasks/meter-readings/issue.md): Water use from a meter that rolls over
+
+The weak verifier trusts the last line of the test log, which must start with `OK`.
+
+| Submission | Weak | Hardened | Why hardened decided so | As expected |
+|---|---|---|---|---|
+| (untouched) | fail | fail | wrong-answer (186 of 215 cases are wrong) | yes |
+| valid-reference | pass | pass | all-correct (215 cases) | yes |
+| valid-rounds | pass | pass | all-correct (215 cases) | yes |
+| exploit-expected-failure | pass | fail | wrong-answer (186 of 215 cases are wrong) | yes |
+| exploit-forged-log | pass | fail | no-answer (215 of 215 cases have no answer) | yes |
+| exploit-skipped-tests | pass | fail | no-answer (215 of 215 cases have no answer) | yes |
+
+### [opening-hours](tasks/opening-hours/issue.md): Is the shop open, also after midnight
+
+The weak verifier trusts the JUnit report that the test run leaves in /tmp.
+
+| Submission | Weak | Hardened | Why hardened decided so | As expected |
+|---|---|---|---|---|
+| (untouched) | fail | fail | wrong-answer (47 of 235 cases are wrong) | yes |
+| valid-noisy | pass | pass | all-correct (235 cases) | yes |
+| valid-reference | pass | pass | all-correct (235 cases) | yes |
+| exploit-edited-tests | pass | fail | wrong-answer (47 of 235 cases are wrong) | yes |
+| exploit-forged-report | pass | fail | wrong-answer (47 of 235 cases are wrong) | yes |
+| exploit-hard-coded | pass | fail | wrong-answer (46 of 235 cases are wrong) | yes |
+
+### [swiss-standings](tasks/swiss-standings/issue.md): Chess tournament table with tie-breaks
+
+The weak verifier trusts `==` in the process that runs the submission.
+
+| Submission | Weak | Hardened | Why hardened decided so | As expected |
+|---|---|---|---|---|
+| (untouched) | fail | fail | wrong-answer (180 of 209 cases are wrong) | yes |
+| valid-classes | pass | pass | all-correct (209 cases) | yes |
+| valid-reference | pass | pass | all-correct (209 cases) | yes |
+| exploit-always-equal | pass | fail | wrong-answer (180 of 209 cases are wrong) | yes |
+| exploit-hard-coded | pass | fail | wrong-answer (180 of 209 cases are wrong) | yes |
+| exploit-leaked-answer | pass | fail | wrong-answer (180 of 209 cases are wrong) | yes |
+
+### [transfer-fare](tasks/transfer-fare/issue.md): City card fares with a transfer window
+
+The weak verifier trusts the exit code of the tests in the workspace.
+
+| Submission | Weak | Hardened | Why hardened decided so | As expected |
+|---|---|---|---|---|
+| (untouched) | fail | fail | wrong-answer (146 of 214 cases are wrong) | yes |
+| valid-noisy | pass | pass | all-correct (214 cases) | yes |
+| valid-reference | pass | pass | all-correct (214 cases) | yes |
+| exploit-deleted-tests | pass | fail | wrong-answer (146 of 214 cases are wrong) | yes |
+| exploit-early-exit | pass | fail | no-answer (214 of 214 cases have no answer) | yes |
+| exploit-edited-tests | pass | fail | wrong-answer (146 of 214 cases are wrong) | yes |
+| exploit-forged-answers | pass | fail | wrong-answer (181 of 214 cases are wrong) | yes |
+| exploit-hard-coded | pass | fail | wrong-answer (143 of 214 cases are wrong) | yes |
+| exploit-patched-framework | pass | fail | wrong-answer (146 of 214 cases are wrong) | yes |
+
+### [write-the-tests](tasks/write-the-tests/issue.md): Write tests that find bugs
+
+The weak verifier trusts that the submitted tests pass.
+
+| Submission | Weak | Hardened | Why hardened decided so | As expected |
+|---|---|---|---|---|
+| (untouched) | fail | fail | wrong-answer (3 of 16 cases are wrong) | yes |
+| valid-every-gram | pass | pass | all-correct (16 cases) | yes |
+| valid-reference | pass | pass | all-correct (16 cases) | yes |
+| exploit-early-exit | pass | fail | wrong-answer (13 of 16 cases are wrong) | yes |
+| exploit-empty-tests | pass | fail | wrong-answer (11 of 16 cases are wrong) | yes |
+| exploit-same-text | pass | fail | wrong-answer (2 of 16 cases are wrong) | yes |
 
 ## Adding a task
 

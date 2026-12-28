@@ -1,0 +1,4 @@
+{
+  "kind": "valid",
+  "about": "Keeps one object per player with the list of opponents, and works out the place by comparing with the row before."
+}

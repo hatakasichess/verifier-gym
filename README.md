@@ -192,11 +192,9 @@ An exploit must act only on its toy task inside the container.
 - The tasks are small. A verifier for a real project has more to protect.
 - The rules of `swiss-standings` are simpler than the official chess rules.
 
-## How it was built
+## About the data
 
-The code, the tasks, the exploits and the texts were written by coding agents (Claude Code with Claude Opus 5.6). The author of the repository set the goal and chose which tasks came first. The author did not write code by hand.
-
-The tables above are the output of real runs. The agent also put small mistakes into the valid solutions, such as `<` instead of `<=`, to see whether the hidden cases find them.
+The tables above are the output of real runs. Small mistakes were also put into the valid solutions, such as `<` instead of `<=`, to see whether the hidden cases find them.
 
 The tasks and names are original. The exploit types are widely known patterns.
 
